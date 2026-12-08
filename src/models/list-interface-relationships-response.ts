@@ -1,0 +1,24 @@
+import * as s from "../core/validation/index.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
+import {
+  interfaceRelationshipSummarySchema,
+  type InterfaceRelationshipSummary,
+} from "./interface-relationship-summary.js";
+
+export type ListInterfaceRelationshipsResponse = {
+  /** A list that summarizes each interface relationship. */
+  interfaceRelationshipSummaries: InterfaceRelationshipSummary[];
+  /** The token for the next set of results, or null if there are no additional results. */
+  nextToken?: string;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
+};
+
+export const listInterfaceRelationshipsResponseSchema: Schema<ListInterfaceRelationshipsResponse> =
+  s.object<ListInterfaceRelationshipsResponse>(
+    {
+      interfaceRelationshipSummaries: s.array(s.lazy(() => interfaceRelationshipSummarySchema)),
+      nextToken: s.optional(s.string()),
+    },
+    { additionalProperties: s.json() },
+  );
